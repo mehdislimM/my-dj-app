@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#0B0D14">
+<title>My DJ App</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon.png">
+<style>
+:root{--bg:#0B0D14;--card:#161A26;--line:#2A3040;--text:#F2F3F7;--dim:#9AA3B5;--dot:#FF8D67;--keep:#3DDC84;--cut:#FF5D5D}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+body{background:var(--bg);color:var(--text);font:16px/1.4 -apple-system,system-ui,sans-serif;
+  padding:env(safe-area-inset-top) 16px calc(84px + env(safe-area-inset-bottom));max-width:520px;margin:auto}
+header{display:flex;align-items:center;gap:12px;padding:10px 0}
+header button{background:none;border:0;padding:0}
+header img{width:74px;display:block}
+header h1{font-size:19px;font-stretch:expanded;color:var(--dot);letter-spacing:.02em;flex:1}
+header span{color:var(--dim);font-size:13px}
+button,input,textarea{font:inherit;color:inherit}
+button{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;min-height:46px}
+button:disabled{opacity:.4}
+.main{background:var(--dot);border:0;color:#160A05;font-weight:700}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px;margin-bottom:12px}
+h2{font-size:24px;line-height:1.2;overflow-wrap:anywhere}
+.dim{color:var(--dim);font-size:14px}
+.facts{display:flex;gap:18px;align-items:baseline;margin:10px 0}
+.facts b{font-size:34px;font-variant-numeric:tabular-nums}
+canvas{width:100%;height:84px;display:block;touch-action:none}
+.row{display:flex;gap:10px;align-items:center}
+.row>*{flex:1}
+#play{flex:0 0 76px;height:76px;border-radius:50%;font-size:26px}
+.decide button{min-height:64px;font-size:19px;font-weight:700}
+#keep{background:var(--keep);border:0;color:#05230F}
+#cut{color:var(--cut);border-color:var(--cut);background:none}
+.stars button{background:none;border:0;font-size:30px;padding:6px;color:var(--line);min-height:44px}
+.stars button.on{color:#FFC24A}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{min-height:36px;padding:6px 12px;border-radius:99px;font-size:14px}
+.chips button.on{background:var(--text);color:var(--bg);border-color:var(--text)}
+textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:10px;margin-top:10px}
+.item{display:flex;gap:10px;align-items:center;width:100%;text-align:left;margin-bottom:8px}
+.item div{flex:1;min-width:0}
+.item strong,.item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.item small{color:var(--dim)}
+nav{position:fixed;inset:auto 0 0;display:flex;gap:6px;justify-content:center;background:#0B0D14F2;
+  border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
+nav button{flex:1;max-width:160px;border:0;background:none;color:var(--dim)}
+nav button.on{color:var(--dot);font-weight:700}
+.hidden{display:none}
+#note{position:fixed;left:16px;right:16px;bottom:92px;background:var(--text);color:var(--bg);border-radius:12px;padding:12px;text-align:center}
+</style>
+</head>
+<body>
+<header>
+  <button id="home" aria-label="Revenir à l’accueil"><img src="logo.png" alt="Mehdi Slim"></button>
+  <h1>MY DJ APP</h1>
+  <span id="count"></span>
+</header>
+<main id="view"></main>
+<nav id="tabs">
+  <button data-tab="home">Accueil</button>
+  <button data-tab="sort">Trier</button>
+  <button data-tab="list">Titres</button>
+  <button data-tab="send">Renvoyer</button>
+</nav>
+<div id="note" class="hidden" role="status"></div>
+<input id="file" type="file" class="hidden">
+<script src="app.js"></script>
+</body>
+</html>
