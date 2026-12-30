@@ -1,5 +1,5 @@
 // La page reste disponible sans réseau. La musique et les décisions sont dans IndexedDB, pas ici.
-const CACHE = 'mydj-1';
+const CACHE = 'mydj-2';
 const SHELL = ['./', 'index.html', 'app.js', 'manifest.webmanifest', 'logo.png', 'icon.png'];
 self.addEventListener('install', e => e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(caches.keys()

@@ -45,15 +45,60 @@ textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-rad
 .item div{flex:1;min-width:0}
 .item strong,.item small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .item small{color:var(--dim)}
-nav{position:fixed;inset:auto 0 0;display:flex;gap:6px;justify-content:center;background:#0B0D14F2;
+nav{position:fixed;inset:auto 0 0;display:flex;gap:2px;justify-content:center;background:#0B0D14F2;
   border-top:1px solid var(--line);padding:8px 10px calc(8px + env(safe-area-inset-bottom))}
-nav button{flex:1;max-width:160px;border:0;background:none;color:var(--dim)}
+nav button{flex:1;min-width:0;max-width:160px;border:0;background:none;color:var(--dim);padding:10px 2px;font-size:13px;white-space:nowrap}
 nav button.on{color:var(--dot);font-weight:700}
 .hidden{display:none}
+body.home{padding-bottom:calc(24px + env(safe-area-inset-bottom))}
+body.home header,body.home nav,body.stage header,body.stage nav{display:none}
+#backdrop{position:fixed;inset:0;z-index:-1;display:none;background:#05070D center top/cover no-repeat}
+body.home #backdrop{display:block}
+#backdrop::after{content:"";position:absolute;inset:0;background:linear-gradient(to bottom,#05070D00 0,#05070D20 28%,#05070DE6 52%,#05070D 70%)}
+.hero{min-height:34vh;display:flex;align-items:flex-start;justify-content:space-between;padding-top:6px}
+.hero img{width:124px;filter:drop-shadow(0 2px 14px #000)}
+.hero span{font-size:13px;color:var(--dim)}
+.wordmark{font-size:34px;font-weight:800;font-stretch:expanded;color:var(--dot);letter-spacing:.01em;text-shadow:0 2px 18px #000}
+.welcome{color:#FFFFFFCC;margin:4px 0 12px}
+.pill{background:var(--dot);color:#140905;border:0;border-radius:99px;font-weight:700;min-height:40px;padding:8px 16px;margin-bottom:12px}
+iframe{width:100%;height:240px;border:0;border-radius:14px;margin-bottom:12px}
+.menu{background:#161A26B8;backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border:1px solid #FFFFFF22;border-radius:18px;overflow:hidden}
+.menu button{display:flex;gap:14px;align-items:center;width:100%;text-align:left;background:none;border:0;border-radius:0;
+  border-bottom:1px solid #FFFFFF14;padding:11px 14px}
+.menu button:last-child{border:0}
+.menu i{font-style:normal;font-size:20px;width:26px;text-align:center;color:#8FD1F5}
+.menu strong{display:block;font-size:16px;font-stretch:expanded}
+.menu small{display:block;color:#FFFFFFB8;font-size:12px}
+.credit{color:#FFFFFF80;font-size:11px;text-align:center;margin-top:14px}
+h3{font-size:18px;font-stretch:expanded;margin:4px 0 10px}
+input[type=search]{width:100%;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin-bottom:10px}
+.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:8px;margin-bottom:6px}
+.scroll button{flex:none;min-height:36px;padding:6px 12px;border-radius:99px;font-size:14px}
+.scroll button.on{background:var(--text);color:var(--bg)}
+.line{display:flex;gap:10px;align-items:center;border-bottom:1px solid var(--line);padding:9px 2px;width:100%;text-align:left;
+  background:none;border-width:0 0 1px;border-radius:0}
+.line div{flex:1;min-width:0}
+.line strong,.line small{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.line small{color:var(--dim);font-size:13px}
+.key{flex:none;min-width:38px;text-align:center;border-radius:7px;font-weight:700;font-size:13px;color:#0B0D14;padding:3px 4px}
+.line em{flex:none;font-style:normal;font-variant-numeric:tabular-nums;font-size:13px;color:var(--dim);min-width:30px;text-align:right}
+body.stage{max-width:none;padding:env(safe-area-inset-top) 18px calc(18px + env(safe-area-inset-bottom));background:var(--tint);color:#0B0D14}
+.stage .top{display:flex;justify-content:space-between;align-items:center;padding:8px 0}
+.stage button{color:#0B0D14;background:none;border:2px solid #0B0D14}
+.stage h2{font-size:34px;font-weight:800;margin-top:14px}
+.stage .big{display:flex;justify-content:space-between;align-items:baseline;font-weight:800;margin:6px 0}
+.stage .big b{font-size:88px;line-height:1;font-variant-numeric:tabular-nums}
+.stage .big span{font-size:46px}
+.stage .wavebox{background:#0B0D14;border-radius:16px;padding:12px}
+.stage canvas{height:110px}
+.stage #play{background:#0B0D14;color:var(--tint);border:0}
+.stage #keep{background:#0B0D14;color:var(--tint);border:0}
+.stage #cut{color:#0B0D14;border-color:#0B0D14}
 #note{position:fixed;left:16px;right:16px;bottom:92px;background:var(--text);color:var(--bg);border-radius:12px;padding:12px;text-align:center}
 </style>
 </head>
 <body>
+<div id="backdrop" aria-hidden="true"></div>
 <header>
   <button id="home" aria-label="Revenir à l’accueil"><img src="logo.png" alt="Mehdi Slim"></button>
   <h1>MY DJ APP</h1>
@@ -63,8 +108,9 @@ nav button.on{color:var(--dot);font-weight:700}
 <nav id="tabs">
   <button data-tab="home">Accueil</button>
   <button data-tab="sort">Trier</button>
-  <button data-tab="list">Titres</button>
-  <button data-tab="send">Renvoyer</button>
+  <button data-tab="library">Musique</button>
+  <button data-tab="set">Mon set</button>
+  <button data-tab="discover">Découvrir</button>
 </nav>
 <div id="note" class="hidden" role="status"></div>
 <input id="file" type="file" class="hidden">
